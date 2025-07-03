@@ -1,6 +1,5 @@
-## Troubleshooting
-----
-### ERROR: Missing the following required SSO configuration values: sso_start_url, sso_region
+
+###  Missing the following required SSO configuration values: sso_start_url, sso_region
 
 
 You'll encounter this error if your profile isn't configured in your `~/.aws/config` file. You can use the following profile or model a custom profile based on the one below. If you use the profile below, you can retry the authentication process using `export AWS_PROFILE=bcp_engineer && aws sso login --profile bcp_engineer` 
@@ -19,10 +18,7 @@ output = text
 
 
 ----
-### ERROR: unable to connect to Podman socket
-<details>
-<summary>Click to expand solution</summary>
-
+### unable to connect to Podman socket
 <img src="./docs/images/err_unable_to_connect_to_podman_socket.png" alt="Screenshot of the terminal error" width="1000">
 
 Example terminal error
@@ -38,12 +34,8 @@ podman machine start
 
 Then you should see output upon rerun of `podman system connection list`
 
-</details>
-
 ----
-### ERROR: image: "localhost/bc-local/web" not present locally
-<details>
-<summary>Click to expand solution</summary>
+### image: "localhost/bc-local/web" not present locally
 <img src="./docs/images/err_bc_local_web_image_not_present_locally.png" alt="Screenshot of the terminal error" width="600">
 
 Example terminal error
@@ -62,24 +54,18 @@ you can fix by running
 sudo ln -sf "$(command -v podman)" /usr/local/bin/docker
 ```
 
-</details>
-
 ----
-### ERROR: dropping 1005 traces to Datadog Agent ... ([Errno -2] Name or service not known) 
-<details>
-<summary>Click to expand solution</summary>
+### dropping 1005 traces to Datadog Agent ... ([Errno -2] Name or service not known) 
+
 If you're seeing many error logs related to the DataDog Agent, it's typically because it's unable to find the bc-local monitoring stack. You can resolve this by launching the monitoring stack 
 
 ```sh
 bc-local monitoring
 ```
 
-</details>
-
 ----
-### ERROR: ECONNREFUSED 127.0.0.1:30678 (when connecting to debugger)
-<details>
-<summary>Click to expand solution</summary>
+### ECONNREFUSED 127.0.0.1:30678 (when connecting to debugger)
+
 <img src="./docs/images/err_ECONNREFUSED_port_30678.png" alt="Screenshot of the VS Code error" width="300">
 
 Example VS Code error popup
@@ -104,5 +90,3 @@ If you get no output then run the following to fix:
 bc-local clean
 bc-local bootstrap
 ```
-
-</details>
